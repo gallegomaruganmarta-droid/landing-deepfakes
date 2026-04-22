@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfakes: La Realidad en Duda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0a192f;
+            --electric-blue: #0077ff;
+            --pure-white: #ffffff;
+            --soft-grey: #e6f1ff;
+            --black: #020c1b;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--soft-grey);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animación de entrada */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: radial-gradient(circle at center, #112240 0%, #020c1b 100%);
+            position: relative;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: var(--pure-white);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .glitch-text {
+            color: var(--electric-blue);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            max-width: 800px;
+            font-weight: 300;
+            color: #8892b0;
+        }
+
+        /* Datos de Impacto */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 5rem 10%;
+            background-color: var(--deep-blue);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 119, 255, 0.2);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--electric-blue);
+            background: rgba(0, 119, 255, 0.05);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--electric-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Explicación */
+        .info-section {
+            padding: 6rem 10%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-content {
+            max-width: 850px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--pure-white);
+            margin-bottom: 2rem;
+        }
+
+        .info-section p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #a8b2d1;
+        }
+
+        /* Cita Expertos */
+        .testimonial {
+            padding: 6rem 10%;
+            background: linear-gradient(180deg, var(--black) 0%, var(--deep-blue) 100%);
+            text-align: center;
+        }
+
+        blockquote {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 300;
+            max-width: 1000px;
+            margin: 0 auto;
+            color: var(--pure-white);
+            border-left: none;
+        }
+
+        cite {
+            display: block;
+            margin-top: 2rem;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--electric-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .btn-share {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background-color: var(--electric-blue);
+            color: var(--pure-white);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--electric-blue);
+        }
+
+        .btn-share:hover {
+            background-color: transparent;
+            color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 119, 255, 0.4);
+        }
+
+        footer {
+            padding: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #495670;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .stats { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="reveal">
+            <h1>No todo lo que <span class="glitch-text">ves es real.</span></h1>
+            <p class="hero-subtitle">Los <strong>deepfakes</strong> son videos, audios o imágenes creados con inteligencia artificial que imitan la apariencia y voz de una persona con un realismo asombroso.</p>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card reveal">
+            <span class="stat-number">900%</span>
+            <p>Es el aumento estimado de contenidos generados por IA en la red en los últimos años.</p>
+        </div>
+        <div class="stat-card reveal">
+            <span class="stat-number">96%</span>
+            <p>De los deepfakes detectados inicialmente se crearon sin el consentimiento de las personas afectadas.</p>
+        </div>
+        <div class="stat-card reveal">
+            <span class="stat-number">1 Click</span>
+            <p>Es todo lo que necesita una noticia falsa para dar la vuelta al mundo antes de ser verificada.</p>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="info-content reveal">
+            <h2>¿Por qué esto nos afecta a todos?</h2>
+            <p>Aunque empezaron como una curiosidad tecnológica o efectos visuales para cine, hoy se usan para manipular opiniones, realizar estafas telefónicas suplantando voces familiares o crear desinformación política.</p>
+            <p><strong>El peligro real:</strong> Cuando ya no podemos distinguir la verdad de la ficción, perdemos nuestra capacidad de tomar decisiones informadas. La duda se convierte en la norma.</p>
+        </div>
+    </section>
+
+    <section class="testimonial">
+        <div class="reveal">
+            <blockquote>
+                "El mayor riesgo de los deepfakes no es solo que nos creamos una mentira, sino que dejemos de creer en las verdades que son reales."
+                <cite>— Analista de Ciberseguridad Digital</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <section class="cta reveal">
+        <h2>¿Sabrías distinguir una deepfake?</h2>
+        <p style="margin-bottom: 2.5rem;">Cuestiona, verifica y ayuda a otros a no caer en la trampa.</p>
+        <a href="#" class="btn-share" onclick="alert('¡Gracias por concienciar! Aquí se abriría el menú para compartir en tus redes.')">Comparte y conciencia</a>
+    </section>
+
+    <footer>
+        <p>Iniciativa por la Verdad Digital 2026. Navega con pensamiento crítico.</p>
+    </footer>
+
+    <script>
+        // Animación de aparición al hacer scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Ejecutar al cargar para mostrar lo que ya está en pantalla
+        reveal();
+    </script>
+</body>
+</html>
